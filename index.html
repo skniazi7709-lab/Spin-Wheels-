@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin & Win Guaranteed Prize!</title>
+    
+    <!-- Google Fonts for a stylish look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <!-- Adsterra Ad Code 1 -->
+    <script type='text/javascript' src='//pl27744948.revenuecpmgate.com/3e/bb/ad/3ebbad3abfa322076a2f72d09620955a.js'></script>
+
+    <!-- Adsterra Ad Code 2 -->
+    <script type='text/javascript' src='//pl27745255.revenuecpmgate.com/2c/3d/80/2c3d8026ad02f186732eb9abb0ab4c2b.js'></script>
+
+    <style>
+        /* --- 1. General & Theming --- */
+        :root {
+            --glow-color: #00ffff;
+            --primary-color: #9c27b0;
+            --secondary-color: #ff5722;
+            --bg-color: #120428;
+            --text-color: #ffffff;
+            --button-text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg-color);
+            color: var(--text-color);
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+
+        /* --- 2. Header & UI Elements --- */
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color);
+            animation: pulse-text 2s infinite;
+        }
+
+        p {
+            font-size: 1rem;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        /* --- 3. Spin Wheel --- */
+        .wheel-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 50px;
+        }
+        
+        .wheel-container::before {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+            transform: translateY(-165px); 
+            z-index: 10;
+            border-radius: 5px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        #spinWheel {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 6s cubic-bezier(0.25, 0.1, 0.25, 1);
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.5));
+        }
+
+        #centerButton {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            z-index: 5;
+        }
+
+        /* --- 4. Buttons & Interactive Elements --- */
+        .glowing-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--button-text-color);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color);
+            transition: all 0.3s ease;
+            z-index: 1;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .glowing-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--glow-color), 0 0 30px var(--glow-color);
+        }
+
+        .glowing-btn:active {
+            transform: scale(0.95);
+        }
+        
+        #spinButton {
+            margin-top: 20px;
+        }
+
+        /* --- 5. Sections Management --- */
+        .hidden {
+            display: none;
+        }
+
+        #resultSection, #claimSection, #successSection {
+            width: 100%;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            border: 1px solid var(--glow-color);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        #claimSection p {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--glow-color);
+        }
+
+        /* --- 6. Prize Claim Form --- */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--glow-color);
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+        
+        #claimForm .glowing-btn {
+            margin-bottom: 20px;
+        }
+
+        /* --- 7. Animations --- */
+        @keyframes pulse-text {
+            0%, 100% { transform: scale(1); text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color); }
+            50% { transform: scale(1.02); text-shadow: 0 0 15px var(--glow-color), 0 0 30px var(--glow-color); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- 8. Responsive Design --- */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.5rem; }
+            .wheel-container { width: 280px; height: 280px; }
+            .wheel-container::before { width: 40px; height: 40px; transform: translateY(-145px); }
+            #centerButton { width: 60px; height: 60px; }
+            .glowing-btn { padding: 12px 25px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Spin the Wheel & Win a Guaranteed Prize!</h1>
+
+        <!-- Adsterra Ad Code 3 - Banner Ad -->
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '6db9aa3e4c2d33016f8b16f9d369a966',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/6db9aa3e4c2d33016f8b16f9d369a966/invoke.js"></script>
+
+        <div class="wheel-container">
+            <img id="spinWheel" src="spin.png" alt="Spin Wheel">
+            <img id="centerButton" src="button.png" alt="Center Button">
+        </div>
+        <button id="spinButton" class="glowing-btn">SPIN NOW</button>
+
+        <!-- Winning Message -->
+        <div id="resultSection" class="hidden">
+            <h2 id="prizeMessage"></h2>
+        </div>
+        
+        <!-- NAYA COMBINED CLAIM SECTION -->
+        <div id="claimSection" class="hidden">
+            <p>To claim your prize, fill in your details and share with 10 friends.</p>
+            <form id="claimForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="mobile">Mobile Number:</label>
+                    <input type="tel" id="mobile" name="mobile" placeholder="Enter your mobile number" required>
+                </div>
+                <button type="submit" class="glowing-btn">Submit Claim</button>
+            </form>
+            <button id="whatsappShareButton" class="glowing-btn">Share on WhatsApp</button>
+        </div>
+        
+        <!-- Success Message Section -->
+        <div id="successSection" class="hidden">
+            <h2>Your prize claim has been submitted successfully!</h2>
+            <p>Congratulations again! You will be contacted soon.</p>
+        </div>
+        
+        <!-- Adsterra Ad Code 4 - Banner Ad -->
+        <script async="async" data-cfasync="false" src="//pl27744938.revenuecpmgate.com/19e0ef7c58c63e97f9ee47510e4a33b7/invoke.js"></script>
+        <div id="container-19e0ef7c58c63e97f9ee47510e4a33b7"></div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const spinWheel = document.getElementById('spinWheel');
+            const spinButton = document.getElementById('spinButton');
+            
+            const resultSection = document.getElementById('resultSection');
+            const prizeMessage = document.getElementById('prizeMessage');
+
+            // Naye section ko select kiya
+            const claimSection = document.getElementById('claimSection');
+            const whatsappShareButton = document.getElementById('whatsappShareButton');
+            const claimForm = document.getElementById('claimForm');
+            
+            const successSection = document.getElementById('successSection');
+
+            const prizes = [
+                '₹100 PayTM Cash',      'Movie Ticket',         'iPhone 14',
+                'Samsung TV',           'Smartwatch',           'Bluetooth Speaker',
+                'AirPods',              'Better Luck Next Time','Amazon Voucher ₹50',
+                'Free Coffee Coupon',   '20% Discount Voucher', 'Surprise Gift Box'
+            ];
+            const winnablePrizeIndices = [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11];
+            
+            let isSpinning = false;
+            let currentRotation = 0;
+
+            spinButton.addEventListener('click', () => {
+                if (isSpinning) return;
+                isSpinning = true;
+                spinButton.disabled = true;
+                spinButton.style.cursor = 'not-allowed';
+                spinButton.style.opacity = '0.7';
+
+                const randomWinnableIndex = Math.floor(Math.random() * winnablePrizeIndices.length);
+                const finalPrizeIndex = winnablePrizeIndices[randomWinnableIndex];
+                
+                const totalSegments = prizes.length;
+                const segmentAngle = 360 / totalSegments;
+                const targetAngle = (finalPrizeIndex * segmentAngle) + (segmentAngle / 2);
+                
+                const randomSpins = Math.floor(Math.random() * 4) + 5;
+                const totalRotation = (randomSpins * 360) + targetAngle;
+                
+                currentRotation += totalRotation;
+                spinWheel.style.transform = `rotate(${currentRotation}deg)`;
+            });
+            
+            spinWheel.addEventListener('transitionend', () => {
+                isSpinning = false;
+                spinButton.style.display = 'none';
+
+                const actualPrizeIndex = getPrizeIndexFromRotation(currentRotation);
+                const wonPrize = prizes[actualPrizeIndex];
+
+                confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+
+                // Jeetne ka message dikhaya
+                prizeMessage.textContent = `Congratulations! You won ${wonPrize}`;
+                resultSection.classList.remove('hidden');
+
+                // Turant naya claim section dikhaya
+                claimSection.classList.remove('hidden');
+            });
+
+            whatsappShareButton.addEventListener('click', () => {
+                const prefilledText = encodeURIComponent("I just won a real prize on this Spin & Win page! Try your luck too!");
+                window.open(`https://wa.me/?text=${prefilledText}`, '_blank');
+            });
+
+            claimForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Puraane sections ko hide kiya
+                resultSection.classList.add('hidden');
+                claimSection.classList.add('hidden');
+                
+                // Success message dikhaya
+                successSection.classList.remove('hidden');
+            });
+            
+            function getPrizeIndexFromRotation(rotation) {
+                const deg = rotation % 360;
+                const segmentAngle = 360 / prizes.length;
+                const prizeIndex = Math.floor((360 - deg + (segmentAngle / 2)) % 360 / segmentAngle);
+                return prizeIndex;
+            }
+        });
+    </script>
+
+</body>
+</html>```
